@@ -1,0 +1,44 @@
+;---------------------------------------------------
+; Programa: Multiplicação de dois números (Neander)
+; Autor: ---
+; Data: 17/09/2025
+;---------------------------------------------------
+
+VAL1:   DB 0     ; Primeiro operando
+VAL2:   DB 0     ; Segundo operando
+RES:    DB 0     ; Resultado parcial (acumulador)
+TEMP:   DB 0     ; Cópia auxiliar de VAL2
+MENOS1: DB 1     ; Usado para gerar -1 (decremento)
+
+; Entrada de dados
+LER:    IN 0     ; Lê primeiro número
+        STA VAL1
+        IN 0     ; Lê segundo número
+        STA VAL2
+
+; Inicialização
+        LDA VAL2
+        STA TEMP ; TEMP ← VAL2
+        LDA RES
+        STA RES  ; Zera resultado
+
+; Loop principal (enquanto TEMP > 0)
+CICLO:  LDA TEMP
+        JZ FIM   ; Se TEMP = 0, terminou
+
+        LDA RES  ; RES ← RES + VAL1
+        ADD VAL1
+        STA RES
+
+        LDA TEMP ; TEMP ← TEMP - 1
+        NOT
+        ADD MENOS1
+        NOT
+        STA TEMP
+
+        JMP CICLO
+
+; Exibe o resultado
+FIM:    LDA RES
+        OUT 0
+        HLT
